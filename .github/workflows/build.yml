@@ -5,7 +5,7 @@ on:
     branches: [main]
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -21,4 +21,8 @@ jobs:
         run: |
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/TikTokQuality.app Payload/
-          zip -r T
+          zip -r TikTokQuality.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TikTokQuality-ipa
+          path: TikTokQuality.ipa
